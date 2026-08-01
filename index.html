@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Jadwal Estetik</title>
+    <link rel="stylesheet" href="style/styles.css">
+</head>
+<body>
+
+    <div class="dashboard">
+        <!-- Panel Kiri: Widget Info -->
+        <aside class="widget-panel">
+            <button id="themeToggle" class="btn-theme">🌙 Mode Malam</button>
+            <div class="widget clock-widget">
+                <div class="analog-clock">
+                    <div class="hand hour-hand" id="hourHand"></div>
+                    <div class="hand minute-hand" id="minuteHand"></div>
+                    <div class="hand second-hand" id="secondHand"></div>
+                    <div class="center-dot"></div>
+                </div>
+                <div class="digital-time" id="digitalClock">00:00</div>
+                <div class="date-display" id="dateDisplay">Senin, 01/01/2026</div>
+            </div>
+
+            <div class="widget weather-widget">
+                <div class="weather-icon" id="weatherIcon">🌤️</div>
+                <div class="temperature"><span id="temp">--</span>°C</div>
+                <div class="weather-desc" id="weatherDesc">Mendeteksi cuaca...</div>
+            </div>
+        </aside>
+
+        <!-- Panel Kanan: Grid Jadwal -->
+        <main class="schedule-panel">
+            <div class="schedule-header">
+                <h2>Jadwal Mingguan</h2>
+                <p>Klik kotak kosong untuk menambah, klik kotak terisi untuk hapus.</p>
+            </div>
+            
+            <div class="table-container">
+                <div class="grid-header">
+                    <div class="cell time-col">Jam</div>
+                    <div class="cell">Sen</div>
+                    <div class="cell">Sel</div>
+                    <div class="cell">Rab</div>
+                    <div class="cell">Kam</div>
+                    <div class="cell">Jum</div>
+                    <div class="cell">Sab</div>
+                    <div class="cell">Min</div>
+                </div>
+                <div id="scheduleGrid" class="grid-body">
+                    <!-- JavaScript akan mengisi baris jadwal di sini -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Form Edit/Tambah -->
+    <div id="editModal" class="modal">
+        <div class="modal-box">
+            <h3 id="modalTitle">Tambah Kegiatan</h3>
+            <input type="text" id="taskInput" placeholder="Ketik nama kegiatan di sini..." autocomplete="off">
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeEditModal()">Batal</button>
+                <button class="btn btn-save" onclick="saveTask()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Alarm -->
+    <div id="alarmModal" class="modal alarm-modal">
+        <div class="modal-box alarm-box">
+            <div class="alarm-icon">⏰</div>
+            <h2>Waktunya!</h2>
+            <p id="alarmTaskName">Nama Kegiatan</p>
+            <button class="btn btn-dismiss" onclick="stopAlarm()">Matikan Alarm</button>
+        </div>
+    </div>
+
+    <script src="script/script.js"></script>
+    <audio id="alarmAudio" src="lagu-alarm.mp3" preload="auto" loop></audio>
+</body>
+</html>

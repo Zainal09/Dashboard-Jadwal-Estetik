@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+    --bg-main: #e2e8f0;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --alarm: #f43f5e;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    color: var(--text-dark);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1100px;
+    height: 80vh;
+    min-height: 600px;
+}
+
+/* Panel Kiri */
+.widget-panel {
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.widget {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Jam Analog */
+.analog-clock {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.05);
+    position: relative;
+    margin-bottom: 1rem;
+    background: #fff;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    border-radius: 10px;
+    z-index: 2;
+}
+
+.hour-hand { width: 4px; height: 35px; margin-left: -2px; background: #333; }
+.minute-hand { width: 3px; height: 50px; margin-left: -1.5px; background: #666; }
+.second-hand { width: 2px; height: 55px; margin-left: -1px; background: var(--alarm); z-index: 3; }
+
+.center-dot {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 10px; height: 10px;
+    background: #333;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+}
+
+.digital-time { font-size: 2rem; font-weight: 600; color: var(--text-dark); }
+.date-display { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Cuaca */
+.weather-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+.temperature { font-size: 2rem; font-weight: 600; margin-bottom: 0.2rem; }
+.weather-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Panel Kanan (Grid) */
+.schedule-panel {
+    flex: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.schedule-header h2 { margin: 0 0 0.2rem 0; font-size: 1.5rem; }
+.schedule-header p { margin: 0 0 1rem 0; font-size: 0.85rem; color: var(--text-muted); }
+
+.table-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.grid-header, .grid-row {
+    display: grid;
+    grid-template-columns: 60px repeat(7, 1fr);
+}
+
+.grid-header { background: rgba(255,255,255,0.8); font-weight: 600; font-size: 0.85rem; }
+.grid-body { overflow-y: auto; flex: 1; background: rgba(255,255,255,0.4); }
+.grid-row { border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+.cell {
+    padding: 0.75rem 0.5rem;
+    border-right: 1px solid rgba(0,0,0,0.05);
+    text-align: center;
+    font-size: 0.8rem;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.cell:hover { background: rgba(255,255,255,0.8); }
+.cell:last-child { border-right: none; }
+.time-col { font-weight: 500; color: var(--text-muted); background: rgba(255,255,255,0.5); cursor: default; }
+
+.task {
+    background: var(--accent);
+    color: white;
+    width: 90%;
+    padding: 0.4rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3);
+    animation: fadeIn 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+    z-index: 100;
+    justify-content: center; align-items: center;
+}
+
+.modal-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    width: 90%; max-width: 350px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.modal-box input {
+    width: 100%; padding: 0.75rem; margin: 1rem 0;
+    border: 1px solid #cbd5e1; border-radius: 8px;
+    font-family: inherit; box-sizing: border-box;
+}
+
+.modal-actions { display: flex; gap: 1rem; }
+.btn {
+    flex: 1; padding: 0.75rem; border: none; border-radius: 8px;
+    font-weight: 500; cursor: pointer; font-family: inherit; transition: 0.2s;
+}
+.btn-cancel { background: #e2e8f0; color: var(--text-dark); }
+.btn-save { background: var(--accent); color: white; }
+.btn-save:hover { background: var(--accent-hover); }
+
+/* Alarm UI */
+.alarm-box { border: 2px solid var(--alarm); animation: shake 0.5s infinite alternate; }
+.alarm-icon { font-size: 4rem; animation: ring 0.2s infinite; }
+.alarm-box h2 { color: var(--alarm); margin-top: 0; }
+.btn-dismiss { background: var(--alarm); color: white; width: 100%; }
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes shake { from { box-shadow: 0 0 10px rgba(244, 63, 94, 0.4); } to { box-shadow: 0 0 30px rgba(244, 63, 94, 0.8); } }
+@keyframes ring { 0% { transform: rotate(-15deg); } 100% { transform: rotate(15deg); } }
+
+/* Responsiveness */
+@media (max-width: 800px) {
+    .dashboard { flex-direction: column; height: auto; }
+    .widget-panel { width: 100%; flex-direction: row; flex-wrap: wrap; }
+    .widget { flex: 1; min-width: 150px; }
+    .table-container { overflow-x: auto; }
+    .grid-header, .grid-row { width: 600px; /* Force scroll on small screens */ }
+}
+/* --- TAMPILAN TOMBOL MODE MALAM --- */
+.btn-theme {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 0.75rem;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.btn-theme:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* --- VARIABEL WARNA MODE MALAM --- */
+body.dark-mode {
+    /* Mengubah variabel root ke warna gelap */
+    --text-dark: #f8fafc;
+    --text-muted: #94a3b8;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    
+    /* Mengubah background body */
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+}
+
+/* Penyesuaian elemen lain di Mode Malam */
+body.dark-mode .analog-clock {
+    background: #1e293b;
+    border-color: #334155;
+}
+body.dark-mode .hour-hand,
+body.dark-mode .minute-hand,
+body.dark-mode .center-dot {
+    background: #cbd5e1; /* Jarum jam menjadi terang */
+}
+body.dark-mode .btn-theme:hover,
+body.dark-mode .cell:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+body.dark-mode .grid-header,
+body.dark-mode .time-col {
+    background: rgba(0, 0, 0, 0.3);
+}
+body.dark-mode .grid-body {
+    background: rgba(0, 0, 0, 0.1);
+}
+body.dark-mode .modal-box {
+    background: #1e293b;
+    color: #f8fafc;
+}
+body.dark-mode .modal-box input {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: #334155;
+}
+body.dark-mode .btn-cancel {
+    background: #334155;
+    color: #f8fafc;
+}
+/* --- Responsiveness untuk HP --- */
+@media (max-width: 800px) {
+    body { padding: 1rem; }
+    .dashboard { flex-direction: column; height: auto; min-height: auto; gap: 1rem; }
+    
+    /* Panel widget menjadi dua kolom bersebelahan */
+    .widget-panel { width: 100%; flex-direction: row; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .widget { padding: 1rem; min-width: 0; }
+    
+    /* Perkecil ukuran elemen di widget */
+    .analog-clock { width: 80px; height: 80px; margin-bottom: 0.5rem; border-width: 3px; }
+    .digital-time { font-size: 1.25rem; }
+    .temperature { font-size: 1.5rem; }
+    .weather-icon { font-size: 2rem; }
+    
+    /* Tabel Jadwal */
+    .schedule-panel { padding: 1rem; border-radius: 16px; }
+    .table-container { 
+        overflow-x: auto; 
+        -webkit-overflow-scrolling: touch; /* Scroll mulus di iOS */
+        padding-bottom: 0.5rem;
+    }
+    
+    .grid-header, .grid-row { 
+        width: 650px; /* Lebar tetap agar kotak tidak gepeng di HP */
+    }
+
+    /* Membuat kolom jam tetap menempel (sticky) saat di-scroll ke samping */
+    .time-col { 
+        position: sticky; 
+        left: 0; 
+        z-index: 10; 
+        background: var(--glass-bg);
+        backdrop-filter: blur(8px);
+        box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    }
+    body.dark-mode .time-col {
+        background: rgba(15, 23, 42, 0.95);
+    }
+}
+
+/* Khusus untuk HP dengan layar sangat kecil (di bawah 480px) */
+@media (max-width: 480px) {
+    .widget-panel { grid-template-columns: 1fr; } /* Widget ditumpuk atas-bawah */
+    .modal-box { padding: 1.5rem; width: 95%; }
+}
